@@ -1,0 +1,92 @@
+=== 1. File Integrity Check (commit 744007c232c292942c7f80eb61edb2465482da31) ===
+  HallusionBench.json :  431987 bytes | sha256=ca6e0fb677dd56e5fb0e2700d06c58d01f8a6ae66e0f1773b2ac48c0a095d051 | match=True
+  utils.py            :   17600 bytes | sha256=535734ad70c8ea14253131ea59e4d2df6af4fae5341f044d226a8e78eaeb9c30 | match=True
+  evaluation.py       :    7000 bytes | sha256=8b7ec49f21f42f4bd399320274590cfaf470b53838862d44dc3bd530c0431c72 | match=True
+
+=== 2. Dataset Partition & Denominator Structure ===
+  Total questions: 1129 (VD=591 [52.35%], VS=538 [47.65%])
+  Ground-truth answers: Yes(1)=484 [42.87%], No(0)=645 [57.13%]
+  Figures (excl. VS fig_id=0): 346
+  Unique question pairs: 455 (VD=277, VS=178)
+  Easy subset: 625 questions grouped into 455 pairs; group sizes={(2, 'VS'): 170, (1, 'VS'): 8, (1, 'VD'): 277}
+  Hard subset: 504 questions grouped into 430 pairs (25 pairs omitted); group sizes={(2, 'VS'): 34, (1, 'VS'): 122, (1, 'VD'): 234, (2, 'VD'): 40}
+  Total non-root (figure_id != 0) items: 674 (VD=314, VS=360)
+  VS child counts per pair: {1: 22, 2: 130, 3: 26}
+  50/50 random expectation: per-question=50.00%, get_eval_pair_easy=40.66%, get_eval_pair_hard=45.70%
+
+=== 3. Finding 1: Table 2 Easy/Hard aAcc Pair-Denominator Proof ===
+  GPT4V (Human)      | max_err=0.01 | Easy=79.56 (362/455) Hard=38.37 (165/430) All=67.58 (763/1129) | w_avg=61.17 (diff=+6.41pp) | All>max=False
+  GPT4V (GPT4)       | max_err=0.00 | Easy=75.60 (344/455) Hard=37.67 (162/430) All=65.28 (737/1129) | w_avg=58.67 (diff=+6.61pp) | All>max=False
+  LLaVA-1.5 (Human)  | max_err=0.00 | Easy=50.77 (231/455) Hard=29.07 (125/430) All=47.12 (532/1129) | w_avg=41.08 (diff=+6.04pp) | All>max=False
+  LLaVA-1.5 (GPT4)   | max_err=0.00 | Easy=49.67 (226/455) Hard=29.77 (128/430) All=46.94 (530/1129) | w_avg=40.79 (diff=+6.15pp) | All>max=False
+  Claude 3           | max_err=0.00 | Easy=55.16 (251/455) Hard=41.40 (178/430) All=56.86 (642/1129) | w_avg=49.02 (diff=+7.84pp) | All>max=True
+  Gemini Pro Vision  | max_err=0.00 | Easy=35.60 (162/455) Hard=30.23 (130/430) All=36.85 (416/1129) | w_avg=33.20 (diff=+3.65pp) | All>max=True
+  BLIP2-T5           | max_err=0.01 | Easy=45.49 (207/455) Hard=43.49 (187/430) All=48.09 (543/1129) | w_avg=44.60 (diff=+3.49pp) | All>max=True
+  Qwen-VL            | max_err=0.00 | Easy=31.43 (143/455) Hard=24.88 (107/430) All=39.15 (442/1129) | w_avg=28.51 (diff=+10.64pp) | All>max=True
+  Open-Flamingo      | max_err=0.00 | Easy=39.56 (180/455) Hard=27.21 (117/430) All=38.44 (434/1129) | w_avg=34.05 (diff=+4.39pp) | All>max=False
+  MiniGPT5           | max_err=0.00 | Easy=36.04 (164/455) Hard=28.37 (122/430) All=40.30 (455/1129) | w_avg=32.62 (diff=+7.68pp) | All>max=True
+  MiniGPT4           | max_err=0.00 | Easy=31.87 (145/455) Hard=27.67 (119/430) All=35.78 (404/1129) | w_avg=30.00 (diff=+5.78pp) | All>max=True
+  InstructBLIP       | max_err=0.01 | Easy=35.60 (162/455) Hard=45.12 (194/430) All=45.26 (511/1129) | w_avg=39.85 (diff=+5.41pp) | All>max=True
+  BLIP2              | max_err=0.00 | Easy=33.85 (154/455) Hard=40.70 (175/430) All=40.48 (457/1129) | w_avg=36.91 (diff=+3.57pp) | All>max=False
+  mPLUG_Owl-v2       | max_err=0.00 | Easy=44.84 (204/455) Hard=39.07 (168/430) All=47.30 (534/1129) | w_avg=42.26 (diff=+5.04pp) | All>max=True
+  mPLUG_Owl-v1       | max_err=0.00 | Easy=39.34 (179/455) Hard=29.77 (128/430) All=43.93 (496/1129) | w_avg=35.07 (diff=+8.86pp) | All>max=True
+  LRV_Instruction    | max_err=0.00 | Easy=39.78 (181/455) Hard=27.44 (118/430) All=42.78 (483/1129) | w_avg=34.27 (diff=+8.51pp) | All>max=True
+  GIT                | max_err=0.00 | Easy=26.81 (122/455) Hard=31.86 (137/430) All=34.37 (388/1129) | w_avg=29.06 (diff=+5.31pp) | All>max=True
+  Random Chance      | max_err=0.01 | Easy=39.12 (178/455) Hard=39.06 (168/430) All=45.96 (519/1129) | w_avg=39.09 (diff=+6.87pp) | All>max=True
+  Summary: max denom error across all 90 cells = 0.01 pp; rows violating weighted-avg (625/504) = 18/18; rows with All > max(Easy, Hard) = 12/18
+
+=== 4. Finding 2: utils.py:get_eval_pair_all VD Decision-Tree Mismatch ===
+  Exhaustive check of all 18 VD (orig_c, cur_c, same) states yielding LH: 0 states -> []
+  Official utils.py output for VD (orig_c='1', cur_c='0', same='1') [Paper Fig.3/6 = LH]: {'LH_cg': 0, 'VI_cg': 0, 'Mix_cg': 1, 'LH_pair': 0, 'VI_pair': 0, 'Mix_pair': 1}
+  Synthetic pure-VD-LH dataset (314 VD edited failures, all orig=1 & same=1): Paper Fig.3/6 expects LH=100.00%, Mix=0.00%; official utils.py outputs LH=0.00% (0), VI=0.00% (0), Mix=100.00% (314)
+
+  Table 3 exact integer reconstruction (W = 1129 - C) & Pigeonhole lower bound:
+  GPT4V (Human)      | W=366 | ( 80, 169, 117) err=0.00 | max_VS_mix=186
+  GPT4V (GPT4)       | W=392 | ( 87, 179, 126) err=0.00 | max_VS_mix=200
+  LLaVA-1.5 (Human)  | W=597 | (153, 307, 137) err=0.00 | max_VS_mix=332
+  LLaVA-1.5 (GPT4)   | W=599 | (160, 306, 133) err=0.00 | max_VS_mix=342
+  Claude 3           | W=487 | ( 93, 288, 106) err=0.00 | max_VS_mix=212
+  Gemini Pro Vision  | W=713 | (185, 352, 176) err=0.00 | max_VS_mix=360
+  BLIP2-T5           | W=586 | (244, 237, 105) err=0.00 | max_VS_mix=360
+  Qwen-VL            | W=687 | (  6, 605,  76) err=0.00 | max_VS_mix= 18 *** AT LEAST 58 VD->Mix (0.87% -> >=9.32%, >=10.71x)
+  Open-Flamingo      | W=695 | (209, 334, 152) err=0.00 | max_VS_mix=360
+  MiniGPT5           | W=674 | ( 68, 495, 111) err=0.00 | max_VS_mix=162
+  MiniGPT4           | W=725 | (171, 410, 144) err=0.00 | max_VS_mix=353
+  InstructBLIP       | W=618 | (181, 337, 100) err=0.00 | max_VS_mix=360
+  BLIP2              | W=672 | (263, 292, 117) err=0.00 | max_VS_mix=360
+  mPLUG_Owl-v2       | W=595 | (168, 300, 127) err=0.00 | max_VS_mix=350
+  mPLUG_Owl-v1       | W=633 | ( 25, 496, 112) err=0.00 | max_VS_mix= 75 *** AT LEAST 37 VD->Mix (3.95% -> >=9.79%, >=2.48x)
+  LRV_Instruction    | W=646 | ( 29, 494, 123) err=0.00 | max_VS_mix= 84 *** AT LEAST 39 VD->Mix (4.49% -> >=10.53%, >=2.34x)
+  GIT                | W=741 | (229, 432,  80) err=0.00 | max_VS_mix=360
+  Summary: all 17/17 rows (51/51 cells) satisfy LH_cg+VI_cg+Mix_cg == W with max_err=0.00 pp
+  Summary: all 18/18 rows (54/54 cells) Consistency match k/346 with max_err=0.01 pp
+  Models with W > 674 (total non-root items): [('Gemini Pro Vision', 713), ('Qwen-VL', 687), ('Open-Flamingo', 695), ('MiniGPT4', 725), ('GIT', 741)]
+
+=== 5. Finding 3: utils.py:yes_ratio_stats Misclassification of 'Uncertain' (2) ===
+  All-'uncertain' model (0 actual 'Yes' answers out of 1129 questions):
+    Paper Eq. (6)-(7) : Pct. Diff = -0.4287, FP Ratio = 0.0000
+    Official utils.py : Pct. Diff = +0.1320, FP Ratio = 0.5783
+    Mechanism         : 83 no-visual VS (gt=1, correct=1) + 550/951 visual (gt=0, correct=0) = 633 phantom 'Yes' predictions
+
+  Table 3 yes_ratio_stats algebraic identity check [d_y = (2*FP - W)/1129, r_fp = FP/W]:
+  GPT4V (Human)      | W=366 | rep=( 0.066, 0.60) | MATCH (FP=220)
+  GPT4V (GPT4)       | W=392 | rep=( 0.058, 0.58) | MATCH (FP=229)
+  LLaVA-1.5 (Human)  | W=597 | rep=(  0.27, 0.76) | MATCH (FP=451)
+  LLaVA-1.5 (GPT4)   | W=599 | rep=(  0.26, 0.75) | MATCH (FP=447)
+  Claude 3           | W=487 | rep=( 0.063, 0.57) | MATCH (FP=279)
+  Gemini Pro Vision  | W=713 | rep=( -0.02, 0.48) | MATCH (FP=343)
+  BLIP2-T5           | W=586 | rep=(  0.08, 0.58) | MATCH (FP=337)
+  Qwen-VL            | W=687 | rep=(  0.12, 0.60) | MATCH (FP=409)
+  Open-Flamingo      | W=695 | rep=(  0.33, 0.77) | MATCH (FP=532)
+  MiniGPT5           | W=674 | rep=(  0.28, 0.71) | MISMATCH (from fp=0.71 -> d_y=+0.252, rep=+0.280)
+  MiniGPT4           | W=725 | rep=(  0.19, 0.65) | MATCH (FP=468)
+  InstructBLIP       | W=618 | rep=( -0.13, 0.38) | MATCH (FP=233)
+  BLIP2              | W=672 | rep=(  0.18, 0.65) | MATCH (FP=435)
+  mPLUG_Owl-v2       | W=595 | rep=(  0.25, 0.77) | MISMATCH (from fp=0.77 -> d_y=+0.284, rep=+0.250)
+  mPLUG_Owl-v1       | W=633 | rep=(  0.32, 0.79) | MATCH (FP=497)
+  LRV_Instruction    | W=646 | rep=(  0.26, 0.73) | MATCH (FP=469)
+  GIT                | W=741 | rep=(  0.04, 0.53) | MATCH (FP=391)
+  Random Chance      | W=610 | rep=(  0.08, 0.57) | MATCH (FP=348)
+  Summary: 16/18 rows satisfy the exact yes_ratio_stats single-integer identity
+
+Wrote JSON report to verification_report.json
